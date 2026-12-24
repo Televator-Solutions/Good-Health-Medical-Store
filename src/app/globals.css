@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-emerald-brand: #087F5B;
+  --color-emerald-dark: #066347;
+  --color-navy-brand: #0B2545;
+  --color-navy-soft: #16365E;
+  --color-mint-soft: #E8F5EF;
+  --color-mint-border: #C4E5D5;
+  --color-grey-surface: #F5F7F8;
+  --color-gold-accent: #D4A94D;
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --emerald: #087F5B;
+  --emerald-dark: #066347;
+  --navy: #0B2545;
+  --mint: #E8F5EF;
+  --grey: #F5F7F8;
+  --gold: #D4A94D;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #0B2545;
+  font-family: "Plus Jakarta Sans Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Native <dialog> modal scroll containment (modern web best practice) */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: min(92vw, 48rem);
+  max-height: min(90dvh, 52rem);
+}
+
+dialog::backdrop {
+  background: rgba(11, 37, 69, 0.56);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Responsive container-query data tables */
+.responsive-table-wrap {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.responsive-table-wrap table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.responsive-table-wrap thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+@container (width < 680px) {
+  .responsive-table-stacked table,
+  .responsive-table-stacked thead,
+  .responsive-table-stacked tbody,
+  .responsive-table-stacked tr,
+  .responsive-table-stacked th,
+  .responsive-table-stacked td {
+    display: block;
+  }
+
+  .responsive-table-stacked thead {
+    display: none;
+  }
+
+  .responsive-table-stacked tbody tr {
+    margin-block-end: 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.875rem;
+    background: #ffffff;
+    padding: 0.75rem 1rem;
+    box-shadow: 0 1px 3px rgba(11, 37, 69, 0.05);
+  }
+
+  .responsive-table-stacked tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid #f1f5f9;
+    text-align: right;
+  }
+
+  .responsive-table-stacked tbody td:last-child {
+    border-bottom: none;
+  }
+
+  .responsive-table-stacked tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    font-size: 0.75rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-align: left;
+    flex-shrink: 0;
+  }
+}
+
+/* Focus indicators for WCAG keyboard navigation */
+:focus-visible {
+  outline: 2px solid #087F5B;
+  outline-offset: 2px;
+}
+
+/* Subtle premium card shadow */
+.card-elevated {
+  box-shadow: 0 1px 2px rgba(11, 37, 69, 0.04), 0 8px 24px -6px rgba(11, 37, 69, 0.07);
+}
+
+.card-elevated-hover {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.card-elevated-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(11, 37, 69, 0.06), 0 14px 32px -8px rgba(8, 127, 91, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .card-elevated-hover,
+  .card-elevated-hover:hover {
+    transition: none;
+    transform: none;
+  }
+}
